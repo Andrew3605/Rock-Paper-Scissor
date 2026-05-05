@@ -1,3 +1,4 @@
+//fucntion for computer to choose random option between rock [paper and scissot]
 function getComputerChoice() {
   let number = Math.floor(Math.random() * 3) + 1;
   let result = "";
@@ -13,66 +14,86 @@ function getComputerChoice() {
   return result;
 }
 
-function getHumanChoice() {
-  let answer = prompt("Choose between rock, paper, or scissors:").toLowerCase();
-  return answer;
-}
 
-function playGame() {
+const rockButton = document.querySelector("#rock");
+const paperButton = document.querySelector("#paper");
+const scissorsButton = document.querySelector("#scissors");
+
+const resultDiv = document.querySelector("#result");
+const scoreDiv = document.querySelector("#score");
+
   let humanScore = 0;
   let computerScore = 0;
   let draw = 0;
 
+rockButton.addEventListener("click", function () {
+  const computerSelection = getComputerChoice();
+
+  playRound("rock", computerSelection);
+});
+paperButton.addEventListener("click", function () {
+  const computerSelection = getComputerChoice();
+
+  playRound("paper", computerSelection);
+});
+scissorsButton.addEventListener("click", function () {
+  const computerSelection = getComputerChoice();
+
+  playRound("scissors", computerSelection);
+});
+
+
   function playRound(humanChoice, computerChoice) {
+
+      if (humanScore === 5 || computerScore === 5) {
+    return;
+  }
+
+    //rule of the game in rock paper and scissor
     if (humanChoice === computerChoice) {
-      console.log("It's a draw, nobody wins!");
+      resultDiv.textContent = "It's a draw, nobody wins!";
       draw++;
     } else if (humanChoice === "rock" && computerChoice === "scissors") {
-      console.log("Human won, rock beats scissors!");
+      resultDiv.textContent = "Human won, rock beats scissors!";
       humanScore++;
     } else if (humanChoice === "paper" && computerChoice === "rock") {
-      console.log("Human won, paper beats rock!");
+     resultDiv.textContent = "Human won, paper beats rock!";
       humanScore++;
     } else if (humanChoice === "scissors" && computerChoice === "paper") {
-      console.log("Human won, scissors beats paper!");
+      resultDiv.textContent = "Human won, scissors beats paper!";
       humanScore++;
     } else if (humanChoice === "rock" && computerChoice === "paper") {
-      console.log("Computer won, paper beats rock!");
+      resultDiv.textContent = "Computer won, paper beats rock!";
       computerScore++;
     } else if (humanChoice === "paper" && computerChoice === "scissors") {
-      console.log("Computer won, scissors beats paper!");
+      resultDiv.textContent = "Computer won, scissors beats paper!";
       computerScore++;
     } else if (humanChoice === "scissors" && computerChoice === "rock") {
-      console.log("Computer won, rock beats scissors!");
+      resultDiv.textContent = "Computer won, rock beats scissors!";
       computerScore++;
     } else {
-      console.log("Invalid input.");
+      resultDiv.textContent = "Invalid input.";
     }
-  }
 
-  for (let round = 1; round <= 5; round++) {
-    const humanSelection = getHumanChoice();
-    const computerSelection = getComputerChoice();
-
-    console.log("Round " + round);
-    console.log("Human chose: " + humanSelection);
-    console.log("Computer chose: " + computerSelection);
-
-    playRound(humanSelection, computerSelection);
-
-    console.log("Human Score: " + humanScore);
-    console.log("Computer Score: " + computerScore);
-    console.log("Draws: " + draw);
-    console.log("-------------------");
-  }
-
-  if (humanScore > computerScore) {
-    console.log("Human wins the whole game!");
-  } else if (computerScore > humanScore) {
-    console.log("Computer wins the whole game!");
-  } else {
-    console.log("The whole game is a draw!");
-  }
+   if (humanScore === 5) {
+  resultDiv.textContent = "Human wins the whole game!";
 }
 
-playGame();
+if (computerScore === 5) {
+  resultDiv.textContent = "Computer wins the whole game!";
+}
+
+
+    scoreDiv.textContent =
+  "Human Score: " + humanScore +
+  " | Computer Score: " + computerScore +
+  " | Draws: " + draw;
+   
+  
+  }
+
+
+
+
+
+
